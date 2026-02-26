@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pazza Hut</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f6fa;
+      height: 9000px;
+    }
+
+    /* Font sizes */
+    .fs-1 { font-size: 5rem; }
+    .fs-2 { font-size: 3rem; }
+    .fs-3 { font-size: 2rem; }
+    .fs-4 { font-size: 1.5rem; }
+
+    /* الشعار */
+    .span1 {
+      display: inline-block;
+      border-right: 3px solid gray;
+      height: 150%;
+      padding: 30px;
+    }
+
+    /* أزرار */
+    .rmm:active, 
+    .rmm:focus {
+      box-shadow: 0px 0px 4px 1px chocolate !important;
+      border: 1px solid chocolate !important;
+    }
+
+    .btn-no-bg {
+      background-color: transparent !important;
+      border: 1px solid rgb(225, 165, 44) !important;
+      box-shadow: 0px 0px 4px 1px;
+      color: chocolate !important;
+    }
+    .btn-no-bg:active,
+    .btn-no-bg:focus,
+    .btn-no-bg:hover {
+      background-color: rgb(212, 168, 64) !important;
+      color: black !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: 0px 0px 4px 1px chocolate !important;
+    }
+    .btn-no-bg:hover {
+      box-shadow: none !important;
+    }
+
+    .dropdown-menu {
+      z-index: 10000 !important;
+    }
+
+    /* الموبايل: خلي القايمة تحت بعض والبوردر على قد الكلمة */
+    @media (max-width: 575.98px) {
+      .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+      }
+      .navbar-nav .nav-item {
+        margin: 4px 0;
+      }
+      .navbar-nav .nav-link {
+        display: inline-block;
+        width: auto; /* البوردر يجي على قد الكلمة */
+      }
+      .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin-top: 8px;
+      }
+      .form-inline .form-control {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      .btn-no-bg {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+<nav class="navbar navbar-expand-md bg-dark navbar-dark yahy fixed-top">
+
+
+    <a class="navbar-brand text-warning d-flex align-items-center" href="#">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Pizza_hut_logo_international.svg" 
+           alt="Logo" style="width:70px;">
+      <span class="fs-2 span1 p-2">Pazza_hut</span>
+    </a>
+
+    <!-- زرار 3 شرطات -->
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent"
+            aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- القايمة -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item"><a href="#" class="btn btn-dark rounded m-2 rmm">HOME</a></li>
+        <li class="nav-item"><a href="#" class="btn btn-dark rounded m-2 rmm">ABOUT US</a></li>
+        <li class="nav-item dropdown">
+          <a href="#" class="btn btn-dark dropdown-toggle rounded m-2 rmm" data-toggle="dropdown">MENU</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="#">PIZZA</a>
+            <a class="dropdown-item" href="#">BURGER</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#">HEALTHY SALAD</a>
+            <a class="dropdown-item" href="#">MEALS</a>
+            <a class="dropdown-item" href="#">Crispy Chicken</a>
+            <a class="dropdown-item" href="#">More...</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#" class="btn cc btn-dark rounded m-2 rmm">Contact US</a></li>
+      </ul>
+
+      <!-- search + login -->
+      <form class="form-inline my-2 my-lg-0">
+        <input class="form-control mr-sm-2" type="text" placeholder="Search">
+        <button class="btn btn-warning mr-2" type="submit">Search</button>
+      </form>
+      <a href="#" class="btn btn-no-bg ml-2 pop" data-toggle="modal" data-target="#myModal">
+        Log in
+      </a>
+    </div>
+  </nav>
+
+  <!-- مودال -->
+  <div class="modal fade" id="myModal">
+    <div class="modal-dialog custom-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Log in</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="form-group">
+              <label>Email address:</label>
+              <input type="email" class="form-control" placeholder="Enter email" required>
+            </div>
+            <div class="form-group">
+              <label>Password:</label>
+              <input type="password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-warning btn-block">Log in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+          <main>
+    <!-- Controls -->
+<style>
+  /* تعديل بسيط بدل استخدام ستايلات inline بكثرة */
+  .carousel-item { position: relative; height: 100vh; }
+  .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  .banner-overlay{
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40%;
+    max-width: 480px;
+    min-width: 240px;
+    height: 30%;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 10;
+    pointer-events: none; /* منع البانر من اعتراض النقرات باستثناء المحتوى الداخلي */
+    background-size: cover;
+    background-position: center;
+  }
+  .banner-overlay .overlay-layer{ position:absolute; inset:0; background-color: rgba(0,0,0,0.5); }
+  .banner-overlay .content{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 1rem;
+    pointer-events: auto; /* اجعل المحتوى الداخلي قابل للنقر */
+  }
+
+  .iconsfix { position: absolute; bottom: 20px; right: 20px; z-index: 20; }
+</style>
+<div id="demo" class="carousel slide" data-ride="carousel">
+  
+  <!-- Indicators -->
+  <ol class="carousel-indicators">
+    <li data-target="#demo" data-slide-to="0" class="active"></li>
+    <li data-target="#demo" data-slide-to="1"></li>
+    <li data-target="#demo" data-slide-to="2"></li>
+  </ol>
+
+  <!-- Slides -->
+  <div class="carousel-inner">
+    
+    <!-- Slide 1 -->
+    <div class="carousel-item active" style="position: relative; height: 100vh;">
+      <img src="images/alan-hardman-SU1LFoeEUkk-unsplash.jpg" 
+           class="d-block w-100" 
+           style="object-fit: cover; max-height: 100vh;" 
+           alt="Slide 1">
+      
+      <!-- بانر overlay -->
+      <div class="y" style="position: absolute; top: 60%; left: 50%; transform: translateX(-50%);
+                  width: 60%; height: 30%; background-image: url('images/burger.jpg');
+                  background-size: cover; background-position: center; border-radius: 10px;
+                  overflow: hidden; z-index: 10; pointer-events: none;">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5);"></div>
+        <div class="d-flex flex-column justify-content-center align-items-center position-absolute w-100 h-100 text-white text-center p-2">
+          <h5 class="fs-3">PIZZA</h5>
+          <p class="mb-1 fs-5">That Pizza 🍕 Was Absolutely Amazing! We Couldn't Get Enough</p>
+          <a href="#" class="btn btn-warning btn-xl mt-5 bttnn" style="pointer-events:auto;">Call Us</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  <div class="carousel-item" style="position: relative; height: 100vh;">
+      <img src="images/robin-stickel-tzl1UCXg5Es-unsplash.jpg" 
+           class="d-block w-100" 
+           style="object-fit: cover; max-height: 100vh;" 
+           alt="Slide 1">
+      
+      <!-- بانر overlay -->
+      <div class="y" style="position: absolute; top: 60%; left: 50%; transform: translateX(-50%);
+                  width: 60%; height: 30%; background-image: url('images/burger.jpg');
+                  background-size: cover; background-position: center; border-radius: 10px;
+                  overflow: hidden; z-index: 10; pointer-events: none;">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5);"></div>
+        <div class="d-flex flex-column justify-content-center align-items-center position-absolute w-100 h-100 text-white text-center p-2">
+          <h5 class="fs-3">BURGER</h5>
+          <p class="mb-1 fs-5">We Had Such A Great Time With That Burger🍔 Juicy And Perfect</p>
+          <a href="#" class="btn btn-warning btn-xl mt-5 bttnn" style="pointer-events:auto;">Call Us</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="carousel-item" style="position: relative; height: 100vh;">
+      <img src="images/kevin-kevin-nwmZhwOSVnM-unsplash.jpg" 
+           class="d-block w-100" 
+           style="object-fit: cover; max-height: 100vh;" 
+           alt="Slide 1">
+      
+      <!-- بانر overlay -->
+      <div class="y" style="position: absolute; top: 60%; left: 50%; transform: translateX(-50%);
+                  width: 60%; height: 30%; background-image: url('images/burger.jpg');
+                  background-size: cover; background-position: center; border-radius: 10px;
+                  overflow: hidden; z-index: 10; pointer-events: none;">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5);"></div>
+        <div class="d-flex flex-column justify-content-center align-items-center position-absolute w-100 h-100 text-white text-center p-2">
+          <h5 class="fs-3">CHIKEN</h5>
+          <p class="mb-1 fs-5">Didn't Expect Chicken To Taste This Good 🍗Healthy And Delicious In One Bite!</p>
+          <a href="#" class="btn btn-warning btn-xl mt-5 bttnn" style="pointer-events:auto;">Call Us</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+  <!-- Controls -->
+  <a class="carousel-control-prev" href="#demo" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </a>
+  <a class="carousel-control-next" href="#demo" role="button" data-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </a>
+</div>
+
+ 
+<div class="iconss text-warning fs-2">
+  <i class="fab fa-facebook-square"></i>
+  <i class="fab fa-twitter-square"></i>
+  <i class="fab fa-whatsapp-square"></i>
+  <i class="fab fa-instagram-square"></i>
+  <i class="fab fa-linkedin"></i>
+</div>
+
+<style>
+.iconss{
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 999;           /* أعلى حتى عن الهيدر */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 0;
+  opacity: .95;
+  pointer-events: auto;
+}
+
+/* شكل أحسن لكل أيقونة وتأثير هيل */
+.iconss i{
+  display: block;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border-radius: 8px 0 0 8px;
+  background: rgba(0,0,0,0.03);
+  transition: transform .18s ease, color .18s ease, opacity .18s ease;
+  cursor: pointer;
+}
+.iconss i:hover{
+  color: #e9680d;           /* اللون اللي كنت بتحبه */
+  transform: translateX(-6px);
+  opacity: 1;
+}
+</style>
+
+
+  </main>
+
+
+
+
+
+  <!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+<section>
+  <!-- Welcome -->
+  <div class="jumbotron bg-gradient-beige text-white py-5 mb-0 text-center">
+    <h2 class="text-warning fs-2">Welcome</h2>
+    <p class="fs-4">
+      Pizza Hut is a global brand known for delicious pizzas, fresh ingredients, 
+      and friendly service that brings people together.
+    </p>
+    <button class="btn btn-lg btn-warning fs-5 mt-3">Learn More</button>
+  </div>
+
+  <!-- Divider -->
+  <div class="w-100 border-bottom border-secondary" style="height:20px; margin-top:-20px;"></div>
+  <div class="w-100 bg-secondary" style="height:20px;"></div>
+
+  <!-- Quote -->
+  <div class="jumbotron bg-gradient-beige text-center text-white py-5 mb-0" style="height:250px;">
+    <h2 class="fs-2 pt-3 font-italic">
+      Taste the best meal from the most famous restaurant
+    </h2>
+  </div>
+
+  <!-- Divider -->
+  <div class="w-100 border-bottom border-secondary" style="height:40px; margin-top:-30px;"></div>
+  <div class="w-100 bg-secondary" style="height:40px;"></div>
+
+  <!-- Accordion -->
+  <div class="container my-5">
+    <div id="accordion">
+
+      <div class="card mb-2 shadow-sm">
+        <div class="card-header bg-warning">
+          <a class="card-link text-dark font-italic" data-toggle="collapse" href="#collapseOne">
+            🍗 Fried Chicken
+          </a>
+        </div>
+        <div id="collapseOne" class="collapse show" data-parent="#accordion">
+          <div class="card-body">
+            Crispy fried chicken, hot and juicy, cooked to perfection with our secret spices.
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-2 shadow-sm">
+        <div class="card-header bg-warning">
+          <a class="collapsed card-link text-dark font-italic" data-toggle="collapse" href="#collapseTwo">
+            🥗 Types of Salad
+          </a>
+        </div>
+        <div id="collapseTwo" class="collapse" data-parent="#accordion">
+          <div class="card-body">
+            Salads bring freshness and balance to your meal. Healthy and delicious!
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-2 shadow-sm">
+        <div class="card-header bg-warning">
+          <a class="collapsed card-link text-dark font-italic" data-toggle="collapse" href="#collapseThree">
+            🍕 Types of Pizza
+          </a>
+        </div>
+        <div id="collapseThree" class="collapse" data-parent="#accordion">
+          <div class="card-body">
+            Pizza comes in endless varieties with fresh toppings and savory sauces.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Divider -->
+  <div class="w-100 border-bottom border-secondary" style="height:20px;"></div>
+  <div class="w-100 bg-secondary" style="height:40px; margin-top: -10px;"></div>
+</section>
+
+
+<!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+
+
+
+<!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+
+
+
+
+
+
+<section>
+
+  <!-- Translate Arabic to English -->
+  <div class="jumbotron bg-gradient-beig text-center rounded-3" style="height: 80px;">
+    <h2 class="fs-3 font-italic text-white m-0">Translate From Arabic to English</h2>
+  </div>
+
+  <div class="bg-gradient-beige py-4" style="min-height: 350px; margin-top: -31.5px;">
+    <h2 class="fs-5 p-3 text-white">Write And translate <span class="ssds">Press Here</span></h2>
+
+    <button type="button"
+            class="btn btn-warning p-3 ml-4"
+            data-toggle="modal"
+            data-target="#copyModalEn">
+      Copy
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="copyModalEn">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Restaurant</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="modal-body">The message was copied!</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Ok</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <textarea class="form-control mt-4 bbbb"
+                style="width:98%; margin:auto; padding-left:50px;"
+                rows="5"
+                placeholder="Translate:"></textarea>
+    </div>
+  </div>
+
+  <div class="ttt bg-secondary"></div>
+
+  <!-- Translate Arabic to French -->
+  <div class="jumbotron bg-gradient-beig text-center rounded-3" style="height: 80px;">
+    <h2 class="fs-3 font-italic text-white m-0">Translate From Arabic to French</h2>
+  </div>
+
+  <div class="bg-gradient-beige py-4" style="min-height: 350px; margin-top: -31.5px;">
+    <h2 class="fs-5 p-3 text-white">Write And translate <span class="ssds">Press Here</span></h2>
+
+    <button type="button"
+            class="btn btn-warning p-3 ml-4"
+            data-toggle="modal"
+            data-target="#copyModalFr">
+      Copy
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="copyModalFr">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Restaurant</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="modal-body">The message was copied!</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Ok</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <textarea class="form-control mt-4 bbbb"
+                style="width:98%; margin:auto; padding-left:50px;"
+                rows="5"
+                placeholder="Translate:"></textarea>
+    </div>
+  </div>
+
+  <div class="ttt bg-secondary"></div>
+
+  <!-- Translate Arabic to German -->
+  <div class="jumbotron bg-gradient-beig text-center rounded-3" style="height: 80px;">
+    <h2 class="fs-3 font-italic text-white m-0">Translate From Arabic to German</h2>
+  </div>
+
+  <div class="bg-gradient-beige py-4" style="min-height: 350px; margin-top: -31.5px;">
+    <h2 class="fs-5 p-3 text-white">Write And translate <span class="ssds">Press Here</span></h2>
+
+    <button type="button"
+            class="btn btn-warning p-3 ml-4"
+            data-toggle="modal"
+            data-target="#copyModalDe">
+      Copy
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="copyModalDe">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Restaurant</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="modal-body">The message was copied!</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Ok</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <textarea class="form-control mt-4 bbbb"
+                style="width:98%; margin:auto; padding-left:50px;"
+                rows="5"
+                placeholder="Translate:"></textarea>
+    </div>
+  </div>
+
+  <div class="ttt bg-secondary"></div>
+
+  <!-- Background -->
+  <div class="tyty"></div>
+
+</section>
+
+
+
+
+<!-- ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+ <div class="tytya  "></div>
+
+  </div>
+
+
+
+<section>
+  <div class="biig-parent bg-secondary py-5">
+
+    <!-- العنوان -->
+    <div class="jumbotron bg-gradient-beig text-center rounded mb-5 py-5 position-relative section-title">
+      <h2 class="fs-2 font-italic text-white mb-0">
+        ...Popular dishes in your Restaurant
+      </h2>
+    </div>
+
+    <!-- الكروت -->
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+
+        <!-- كارت 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="images/alan-hardman-SU1LFoeEUkk-unsplash.jpg" alt="Pizza">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Pizza</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Some example text about pizza dish...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="https://www.tasteofhome.com/wp-content/uploads/2025/02/Favorite-Mediterranean-Salad_EXPS_TOHcom25_41556_MD_P2_02_05_1b.jpg" alt="Salad">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Salad</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Fresh salads with tasty dressings...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="images/kevin-kevin-nwmZhwOSVnM-unsplash.jpg" alt="Chicken">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Chicken</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Crispy fried chicken, hot and juicy...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 4 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="images/robin-stickel-tzl1UCXg5Es-unsplash.jpg" alt="Burger">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Burger</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Juicy burgers with cheese & toppings...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 5 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="https://munchingwithmariyah.com/wp-content/uploads/2023/08/IMG_4836.jpg" alt="Pasta">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Pasta</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Italian pasta with rich sauces...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 6 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="https://www.averiecooks.com/wp-content/uploads/2015/09/chickennoodlesoup-32.jpg" alt="Soup">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Soup</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Warm and tasty soups for all seasons...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 7 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="https://i.shgcdn.com/6d66201f-5deb-4609-bbe2-8c7e5272ac81/-/format/auto/-/preview/3000x3000/-/quality/best/" alt="Dessert">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Dessert</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Sweet desserts to finish your meal...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت 8 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card my-card shadow-lg">
+            <img class="card-img-top fixed-img" src="https://images.squarespace-cdn.com/content/v1/66ccbc804f12dd7f73c76032/1724693633734-85BX0GTM3SXUK4UTJ2FL/TEAS.jpg" alt="Drinks">
+            <div class="card-body">
+              <h4 class="card-title custom-text font-italic">Drinks</h4>
+              <a href="#" class="btn btn-primary byu btn-lg">Show</a>
+              <p class="card-text pt-3">Refreshing drinks to enjoy with food...</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+ <!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+<section>
+
+<div class="boig-parent ">
+<div class="du bg-secondary">
+
+</div>
+<div class="tytya" style=" width: 100% !important;  ">
+
+</div>
+
+
+<div class="jumbotron bg-gradient-beig pt-9" style="text-align: center; border-radius: 10px; height: 80px; padding: 80px;  " >
+
+  <h2 class="fs-2  font-italic  text-white" style="margin-top: -25px;">.. Thanks For  ..</h2>
+</div>
+
+
+ <div class="container py-5">
+  <div class="row">
+
+    <!-- Card 1 -->
+    <div class="col-md-4 mb-4">
+      <div class="card profile-card text-white">
+        <img src="images/joooo -sm.jpg" class="card-img" alt="profile">
+        <div class="card-img-overlay vbv">
+          <h5 class="card-title mb-auto">All Thanks And Appreciation</h5>
+          <small class="mb-auto"><i class="far fa-clock"></i> June 22, 2025</small>
+          <div class="profile-img text-center">
+            <img src="images/joooo -sm.jpg" class="rounded-circle" alt="profile">
+          </div>
+          <p class="mt-3 text-left">Eng. Salem Mohamed<br>Director Of UI/UX</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-4 mb-4">
+      <div class="card profile-card text-white">
+        <img src="images/yahya.jpg" class="card-img" alt="profile">
+        <div class="card-img-overlay vbv">
+          <h5 class="card-title mb-auto">All Thanks And Appreciation</h5>
+          <small class="mb-auto"><i class="far fa-clock"></i> June 22, 2025</small>
+          <div class="profile-img text-center">
+            <img src="images/yahya.jpg" class="rounded-circle" alt="profile">
+          </div>
+          <p class="mt-3 text-left">Eng. Mohamed Hady<br>Content Creator</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4 mb-4">
+      <div class="card profile-card text-white">
+        <img src="images/joo.jpg" class="card-img" alt="profile">
+        <div class="card-img-overlay vbv">
+          <h5 class="card-title mb-auto">All Thanks And Appreciation</h5>
+          <small class="mb-auto"><i class="far fa-clock"></i> June 22, 2025</small>
+          <div class="profile-img text-center">
+            <img src="images/joo.jpg" class="rounded-circle" alt="profile">
+          </div>
+          <p class="mt-3 text-left">Eng. Amgad Fathy<br>Web Developer</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+</div> <!--boig-parent  -->
+</section>
+  
+
+<!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+<!-- Podcast Card 1 -->
+<div class="podcast-card">
+  <div class="podcast-content">
+    <h2 class="font-italic mk">Podcast Title</h2>
+    <small class="pt-2 p-l">Mon, May 25th 2020</small>
+
+    <div class="line-container mt-2">
+      <div class="line-fill"></div>
+    </div>
+
+    <p class="p-lg ddds">
+      In Our Kitchen, Passion Doesn't Stop At Taste Alone: It Extends To Include Innovation And Renewal In Every Detail Of Our Dishes And Services...
+    </p>
+
+    <div class="buttons pt-5">
+      <button class="font-italic">🎙 Podcast</button>
+      <button class="font-italic">⏱ 43 mins</button>
+      <button class="font-italic">▶ Play Episode</button>
+    </div>
+  </div>
+
+  <div class="podcast-image mage-wrapper img-box">
+    <img class="section-img" src="images/robin-stickel-tzl1UCXg5Es-unsplash.jpg" alt="podcast image">
+  </div>
+</div>
+
+<!-- Podcast Card 2 -->
+<div class="podcast-card">
+  <div class="podcast-image mage-wrapper jkj">
+    <img class="section-img" src="images/robin-stickel-tzl1UCXg5Es-unsplash.jpg" alt="podcast image">
+  </div>
+
+  <div class="podcast-content">
+    <h2 class="font-italic">Podcast Title</h2>
+    <small class="pt-2 p-l">Mon, May 25th 2020</small>
+
+    <div class="line-container mt-2">
+      <div class="line-fill"></div>
+    </div>
+
+    <p class="p-lg pt-3">
+      In Our Kitchen, Passion Doesn't Stop At Taste Alone: It Extends To Include Innovation And Renewal In Every Detail Of Our Dishes And Services...
+    </p>
+
+    <div class="buttons pt-5">
+      <button class="font-italic">🎙 Podcast</button>
+      <button class="font-italic">⏱ 43 mins</button>
+      <button class="font-italic">▶ Play Episode</button>
+    </div>
+  </div>
+</div>
+
+<!-- Podcast Card 3 -->
+<div class="podcast-card">
+  <div class="podcast-content">
+    <h2 class="font-italic mk">Podcast Title</h2>
+    <small class="pt-2 p-l">Mon, May 25th 2020</small>
+
+    <div class="line-container mt-2">
+      <div class="line-fill"></div>
+    </div>
+
+    <p class="p-lg ddds">
+      In Our Kitchen, Passion Doesn't Stop At Taste Alone: It Extends To Include Innovation And Renewal In Every Detail Of Our Dishes And Services...
+    </p>
+
+    <div class="buttons pt-5">
+      <button class="font-italic">🎙 Podcast</button>
+      <button class="font-italic">⏱ 43 mins</button>
+      <button class="font-italic">▶ Play Episode</button>
+    </div>
+  </div>
+
+  <div class="podcast-image mage-wrapper img-box">
+    <img class="section-img" src="images/robin-stickel-tzl1UCXg5Es-unsplash.jpg" alt="podcast image">
+  </div>
+</div>
+
+<!-- Podcast Card 4 -->
+<div class="podcast-card">
+  <div class="podcast-image mage-wrapper jkj">
+    <img class="section-img" src="images/robin-stickel-tzl1UCXg5Es-unsplash.jpg" alt="podcast image">
+  </div>
+
+  <div class="podcast-content">
+    <h2 class="font-italic">Podcast Title</h2>
+    <small class="pt-2 p-l">Mon, May 25th 2020</small>
+
+    <div class="line-container mt-2">
+      <div class="line-fill"></div>
+    </div>
+
+    <p class="p-lg pt-3">
+      In Our Kitchen, Passion Doesn't Stop At Taste Alone: It Extends To Include Innovation And Renewal In Every Detail Of Our Dishes And Services...
+    </p>
+
+    <div class="buttons pt-5">
+      <button class="font-italic">🎙 Podcast</button>
+      <button class="font-italic">⏱ 43 mins</button>
+      <button class="font-italic">▶ Play Episode</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="container py-5 yiui">
+  <div class="row justify-content-center">
+
+    <!-- WhatsApp -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="social-card text-center">
+        <h5>Subscribe Now</h5>
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp" class="social-icon">
+        <div class="mt-2"><a href="#">Go To Link</a></div>
+      </div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="social-card text-center">
+        <h5>Subscribe Now</h5>
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" class="social-icon">
+        <div class="mt-2"><a href="#">Go To Link</a></div>
+      </div>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="social-card text-center">
+        <h5>Subscribe Now</h5>
+        <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn" class="social-icon">
+        <div class="mt-2"><a href="#">Go To Link</a></div>
+      </div>
+    </div>
+
+    <!-- Twitter -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="social-card text-center">
+        <h5>Subscribe Now</h5>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" class="social-icon">
+        <div class="mt-2"><a href="#">Go To Link</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+  
+
+
+<!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+
+<footer>
+  <div class="container">
+    <div class="row text-center text-md-left">
+
+      <!-- Column 1 -->
+      <div class="col-md-4 footer-col mb-4">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" class="footer-logo">
+        <h5>Good Company</h5>
+        <p><strong>Tel:</strong> 000-000-000</p>
+        <p><strong>Address:</strong> EGYPT</p>
+        <p><strong>Fax:</strong> 000-000-000</p>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col-md-4 footer-col mb-4">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" class="footer-logo">
+        <h5>Important Links</h5>
+        <ul>
+          <li><a href="#">Visit Us</a></li>
+          <li><a href="#">Take A Look</a></li>
+          <li><a href="#">Your Health Is More Important</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col-md-4 footer-col mb-4">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" class="footer-logo">
+        <h5>Vision</h5>
+        <ul>
+          <li>Services For All</li>
+          <li>Provide Best Services</li>
+          <li>You Will Be Better Than Before</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 FoodExpress. All Rights Reserved. Designed By <strong>FATIMA MAHMOUD ABD EL HAFEZ</strong>.
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
